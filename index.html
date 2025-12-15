@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CinePick Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header id="page-header">
+    <h1>CinePick Board</h1>
+    <p>TMDBで映画を検索して、自分だけのマイリストを作る</p>
+
+    <nav id="main-nav">
+      <button id="tab-search" class="nav-tab nav-tab-active" type="button">検索</button>
+      <button id="tab-list" class="nav-tab" type="button">マイリスト</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 検索画面 -->
+    <section id="search-screen">
+      <section class="card">
+        <h2>映画を検索</h2>
+        <div class="form-row">
+          <input id="q" type="text" placeholder="例）ワイルド・スピード / Oppenheimer / Harry Potter" />
+          <button id="btn-search" type="button">検索</button>
+        </div>
+        <p class="help-text">部分一致っぽい検索はTMDB側の検索結果として返ります。</p>
+      </section>
+
+      <section class="card">
+        <h2>検索結果</h2>
+        <div id="search-result" class="grid"></div>
+      </section>
+    </section>
+
+    <!-- マイリスト画面 -->
+    <section id="list-screen" style="display:none;">
+      <section class="card">
+        <h2>集計</h2>
+        <ul class="stats">
+          <li><span class="label">登録件数</span><span id="stat-count" class="value">0</span></li>
+          <li><span class="label">観たい</span><span id="stat-want" class="value">0</span></li>
+          <li><span class="label">途中</span><span id="stat-watching" class="value">0</span></li>
+          <li><span class="label">観た</span><span id="stat-watched" class="value">0</span></li>
+          <li><span class="label">消化率</span><span id="stat-rate" class="value">0%</span></li>
+          <li><span class="label">直近7日追加</span><span id="stat-add7" class="value">0</span></li>
+          <li><span class="label">直近30日追加</span><span id="stat-add30" class="value">0</span></li>
+          <li><span class="label">観た：自分評価平均</span><span id="stat-myavg" class="value">-</span></li>
+          <li><span class="label">ジャンル上位</span><span id="stat-genres" class="value">-</span></li>
+          <li><span class="label">優先度分布(5→1)</span><span id="stat-priority" class="value">0-0-0-0-0</span></li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>マイリスト</h2>
+        <div id="list-area" class="grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer id="page-footer">
+    <small>&copy; 2025 CinePick Board</small>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
